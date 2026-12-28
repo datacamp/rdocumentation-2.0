@@ -101,12 +101,9 @@ export default function HomePage({ packageCount }: { packageCount?: number }) {
 export const getServerSideProps: GetServerSideProps = async () => {
   let packageCount;
   try {
-    const response = await fetch(
-      `${API_URL}/api/packages?limit=${Number.MAX_SAFE_INTEGER}`,
-      {
-        method: 'HEAD',
-      },
-    );
+    const response = await fetch(`${API_URL}/api/packages?limit=1`, {
+      method: 'HEAD',
+    });
     packageCount = parseInt(response.headers.get('x-total-count'), 10);
   } catch (error) {
     packageCount = null;
